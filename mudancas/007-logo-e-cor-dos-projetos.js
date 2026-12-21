@@ -164,7 +164,7 @@ setInterval(() => carregarProjetos(false), 60000);
 
 const trocas = [
   ['function corProjeto(chave) {', 'let projetosCfg = {};\nfunction corProjeto(chave) {\n  if (projetosCfg[chave] && projetosCfg[chave].cor) return projetosCfg[chave].cor;'],
-  ["'<span class=\"fp-av\">' + esc(b.nome.charAt(0)) + '</span>'", "avatarProjeto(k, b.nome, 'fp-av')"],
+  ["'<span class=\"fp-av\">' + esc(b.nome.charAt(0)) + '</span>", "avatarProjeto(k, b.nome, 'fp-av') + '"],
   ["<span class=\"proj-tag\" style=\"background:' + cor + '\">' + esc(nomeProjeto(t.projeto)) + '</span>'", "' + tagProjeto(k, nomeProjeto(t.projeto))"],
   ["<span class=\"proj-tag\" style=\"background:' + corProjeto(k) + '\">' + esc(nomeProjeto(a.destinoNome)) + '</span>'", "' + tagProjeto(k, nomeProjeto(a.destinoNome))"],
   ["<i style=\"background:' + corProjeto(k) + '\"></i>'", "' + miniProjeto(k)"],
