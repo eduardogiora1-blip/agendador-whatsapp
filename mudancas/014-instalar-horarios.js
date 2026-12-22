@@ -35,10 +35,10 @@ async function baixar(nome, hash) {
   fs.mkdirSync(DIR + '/dados', { recursive: true });
   for (const [nome, hash] of Object.entries(ARQUIVOS)) {
     const buf = await baixar(nome, hash);
-    fs.writeFileSync(DIR + '/' + nome + '.novo', buf);
+    fs.writeFileSync(DIR + '/novo-' + nome, buf);
   }
-  sh('node --check ' + DIR + '/server.js.novo');
-  for (const nome of Object.keys(ARQUIVOS)) fs.renameSync(DIR + '/' + nome + '.novo', DIR + '/' + nome);
+  sh('node --check ' + DIR + '/novo-server.js');
+  for (const nome of Object.keys(ARQUIVOS)) fs.renameSync(DIR + '/novo-' + nome, DIR + '/' + nome);
 
   // Código de primeiro acesso (só enquanto a senha não foi criada)
   const cfgF = DIR + '/dados/config.json';
