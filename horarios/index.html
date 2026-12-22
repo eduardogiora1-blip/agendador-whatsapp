@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horários de Venda</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M6 17V12M10 17V8M14 17v-6M18 17V6' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --fundo:#f5f6fa; --painel:#fff; --painel2:#f8f9fc; --linha:#e6e8f0; --tinta:#111827; --suave:#4b5563; --mudo:#8a91a3;
+    --marca:#4f46e5; --marca2:#eef0ff; --sombra:0 1px 2px rgba(16,24,40,.04), 0 6px 20px -8px rgba(16,24,40,.12); --raio:18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#0d1017; --painel:#151a23; --painel2:#1b212c; --linha:#262d3a; --tinta:#eef1f6; --suave:#b5bccb; --mudo:#7d8698; --marca:#818cf8; --marca2:#1f2340; --sombra:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -10px rgba(0,0,0,.5); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--tinta); -webkit-font-smoothing:antialiased; }
+  button, input, select { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+  .ic { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; border:1px solid var(--linha); background:var(--painel); cursor:pointer; font-weight:600; font-size:14px; }
+  .btn:hover { background:var(--painel2); }
+  .btn.principal { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .btn.principal:hover { filter:brightness(1.08); }
+  .btn:disabled { opacity:.55; cursor:default; }
+  input[type=text], input[type=password] { width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--linha); background:var(--painel); }
+  input:focus { outline:2px solid var(--marca); outline-offset:-1px; }
+
+  /* login */
+  .entrada { min-height:100vh; display:grid; place-items:center; padding:24px; }
+  .entrada form { width:min(380px, 100%); background:var(--painel); border:1px solid var(--linha); border-radius:22px; padding:28px; box-shadow:var(--sombra); display:grid; gap:14px; }
+  .entrada h1 { margin:0; font-size:22px; }
+  .entrada p { margin:0; color:var(--suave); font-size:14px; }
+  .msg-erro { color:#dc2626; font-size:14px; min-height:20px; }
+  .marca { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; }
+  .marca-ic { width:36px; height:36px; border-radius:11px; background:var(--marca); display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px -6px var(--marca); }
+
+  /* topo */
+  .topo { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--painel) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--linha); }
+  .topo-in { max-width:1200px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:18px; }
+  .nav { display:flex; gap:4px; background:var(--painel2); border:1px solid var(--linha); border-radius:14px; padding:4px; }
+  .nav button { border:0; background:none; padding:7px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:var(--suave); display:flex; gap:7px; align-items:center; }
+  .nav button[aria-pressed=true] { background:var(--painel); color:var(--tinta); box-shadow:var(--sombra); }
+  .topo .sair { margin-left:auto; }
+  main { max-width:1200px; margin:0 auto; padding:24px 24px 60px; }
+  .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .hero h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  .hero p { margin:4px 0 0; color:var(--suave); }
+
+  /* filtros */
+  .filtros { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+  .seg { display:flex; gap:2px; background:var(--painel); border:1px solid var(--linha); border-radius:12px; padding:3px; }
+  .seg button { border:0; background:none; padding:6px 12px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13.5px; color:var(--suave); }
+  .seg button[aria-pressed=true] { background:var(--marca); color:#fff; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; border:1px solid var(--linha); background:var(--painel); cursor:pointer; font-weight:600; font-size:14px; }
+  .chip .bola { width:10px; height:10px; border-radius:50%; background:var(--cor); }
+  .chip[aria-pressed=true] { background:var(--cor); border-color:var(--cor); color:#fff; }
+  .chip[aria-pressed=true] .bola { background:#fff; }
+
+  /* cartões */
+  .kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:18px; }
+  .kpi { background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); padding:16px 18px; box-shadow:var(--sombra); }
+  .kpi small { color:var(--mudo); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; }
+  .kpi strong { display:block; font-size:24px; letter-spacing:-.02em; margin-top:4px; }
+  .kpi span { color:var(--suave); font-size:13px; }
+  .caixa { background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); box-shadow:var(--sombra); padding:20px; margin-bottom:18px; }
+  .caixa h2 { margin:0 0 4px; font-size:17px; }
+  .caixa .sub { margin:0 0 16px; color:var(--suave); font-size:14px; }
+
+  /* perfil por ação */
+  .perfil { display:grid; gap:14px; }
+  .pf { display:grid; grid-template-columns:170px 1fr 220px; gap:16px; align-items:center; }
+  .pf-nome { display:flex; align-items:center; gap:9px; font-weight:700; }
+  .pf-nome i { width:12px; height:12px; border-radius:4px; background:var(--cor); flex:none; }
+  .pf-nome small { display:block; color:var(--mudo); font-weight:500; font-size:12.5px; }
+  .faixa { display:grid; grid-template-columns:repeat(24, 1fr); gap:3px; }
+  .faixa b { height:30px; border-radius:6px; background:var(--cor); }
+  .pf-txt { font-size:13.5px; color:var(--suave); }
+  .pf-txt strong { color:var(--tinta); }
+  .horas { display:grid; grid-template-columns:repeat(24, 1fr); gap:3px; font-size:10.5px; color:var(--mudo); text-align:center; }
+  .pf-cab { display:grid; grid-template-columns:170px 1fr 220px; gap:16px; }
+
+  /* mapa de calor */
+  .mapa { display:grid; grid-template-columns:44px repeat(24, 1fr); gap:3px; align-items:center; }
+  .mapa .dia { font-size:12.5px; color:var(--mudo); font-weight:600; }
+  .mapa b { aspect-ratio:1.4; border-radius:6px; background:var(--cor); min-height:18px; position:relative; }
+  .mapa b:hover { outline:2px solid var(--tinta); }
+  .mapa .hh { font-size:10.5px; color:var(--mudo); text-align:center; }
+  .legenda { display:flex; align-items:center; gap:8px; justify-content:flex-end; margin-top:12px; font-size:12px; color:var(--mudo); }
+  .legenda .grad { width:140px; height:10px; border-radius:6px; background:linear-gradient(90deg, color-mix(in srgb, var(--cor) 8%, var(--painel2)), var(--cor)); }
+
+  /* barras por hora */
+  .barras { display:grid; grid-template-columns:repeat(24, 1fr); gap:5px; align-items:end; height:200px; }
+  .barra { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; }
+  .barra b { width:100%; border-radius:7px 7px 3px 3px; background:color-mix(in srgb, var(--cor) 35%, var(--painel2)); min-height:3px; }
+  .barra.top b { background:var(--cor); }
+  .barra span { font-size:10.5px; color:var(--mudo); }
+  .barra em { font-style:normal; font-size:10.5px; font-weight:700; color:var(--tinta); }
+
+  /* períodos */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mudo); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--linha); }
+  td { padding:11px 10px; border-bottom:1px solid var(--linha); }
+  tr:last-child td { border-bottom:0; }
+  td .bar { height:6px; border-radius:4px; background:var(--cor); margin-top:5px; opacity:.85; }
+  td.forte { font-weight:800; }
+  .periodo-ic { color:var(--mudo); font-size:12px; font-weight:500; display:block; }
+
+  .aviso { display:flex; gap:12px; align-items:flex-start; background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; border-radius:14px; padding:12px 14px; font-size:14px; margin-bottom:18px; }
+  @media (prefers-color-scheme: dark) { .aviso { background:#2a1a0e; color:#fdba74; border-color:#5b3416; } }
+  .aviso ul { margin:6px 0 0; padding-left:18px; }
+  .vazio { text-align:center; padding:50px 20px; color:var(--suave); }
+  .vazio strong { display:block; font-size:18px; color:var(--tinta); margin:10px 0 6px; }
+
+  /* ajustes */
+  .campo { display:grid; gap:6px; margin-bottom:14px; }
+  .campo label { font-weight:600; font-size:14px; }
+  .campo small { color:var(--mudo); }
+  .copiar { display:flex; gap:8px; }
+  .copiar input { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
+  .acoes-ed { display:grid; gap:10px; }
+  .ac { display:grid; grid-template-columns:44px 1fr 2fr 40px; gap:10px; align-items:center; }
+  .ac input[type=color] { width:44px; height:40px; border:1px solid var(--linha); border-radius:10px; padding:3px; background:var(--painel); cursor:pointer; }
+  .ib { width:40px; height:40px; border-radius:10px; border:1px solid var(--linha); background:var(--painel); display:grid; place-items:center; cursor:pointer; color:var(--mudo); }
+  .ib:hover { color:#dc2626; border-color:#fca5a5; }
+  .linha-acoes { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  .ok { color:#16a34a; font-weight:600; font-size:14px; }
+  .passos { margin:0; padding-left:20px; color:var(--suave); font-size:14px; display:grid; gap:4px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+
+  @media (max-width:900px) {
+    .kpis { grid-template-columns:1fr 1fr; }
+    .pf, .pf-cab { grid-template-columns:1fr; gap:6px; }
+    .pf-cab > div:first-child, .pf-cab > div:last-child { display:none; }
+    .grid2 { grid-template-columns:1fr; }
+    .mapa { grid-template-columns:34px repeat(24, 1fr); gap:2px; }
+    .mapa .hh:nth-child(odd) { visibility:hidden; }
+    .barras { gap:2px; }
+    .barra span, .barra em { font-size:9px; }
+    main, .topo-in { padding-left:14px; padding-right:14px; }
+    .ac { grid-template-columns:44px 1fr 40px; }
+    .ac .pal { grid-column:1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="telaEntrada" class="entrada" hidden>
+  <form id="formEntrada">
+    <div class="marca"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M6 17V12M10 17V8M14 17v-6M18 17V6"/></svg></span>Horários de Venda</div>
+    <h1 id="entTitulo">Entrar</h1>
+    <p id="entTexto">Digite sua senha.</p>
+    <input type="text" id="entCodigo" placeholder="Código de acesso" autocomplete="off" hidden>
+    <input type="password" id="entSenha" placeholder="Senha" autocomplete="current-password">
+    <input type="password" id="entSenha2" placeholder="Repita a senha" autocomplete="new-password" hidden>
+    <div class="msg-erro" id="entErro"></div>
+    <button class="btn principal" type="submit" id="entBotao">Entrar</button>
+  </form>
+</div>
+
+<div id="telaApp" hidden>
+  <header class="topo"><div class="topo-in">
+    <div class="marca"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M6 17V12M10 17V8M14 17v-6M18 17V6"/></svg></span>Horários de Venda</div>
+    <nav class="nav">
+      <button type="button" data-vista="painel" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Painel</button>
+      <button type="button" data-vista="ajustes" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+    </nav>
+    <button type="button" class="btn sair" id="btnSair">Sair</button>
+  </div></header>
+
+  <main>
+    <section id="vistaPainel">
+      <div class="hero"><div><h1>Quando suas ações vendem</h1><p>Vendas pagas por horário, no horário de Brasília.</p></div></div>
+      <div class="filtros">
+        <div class="seg" id="segPeriodo">
+          <button type="button" data-p="1">Hoje</button><button type="button" data-p="7">7 dias</button><button type="button" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="90">90 dias</button><button type="button" data-p="0">Tudo</button>
+        </div>
+        <div class="seg" id="segMetrica">
+          <button type="button" data-m="n" aria-pressed="true">Quantidade</button><button type="button" data-m="v">Faturamento</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="avisoSem"></div>
+      <div id="conteudo"><div class="vazio">Carregando…</div></div>
+    </section>
+
+    <section id="vistaAjustes" hidden>
+      <div class="hero"><div><h1>Ajustes</h1><p>Ligue a TulsaPay e diga como reconhecer cada ação.</p></div></div>
+      <div class="grid2">
+        <div class="caixa">
+          <h2>1. Link do webhook</h2>
+          <p class="sub">Cole este link na TulsaPay, no lugar de webhooks / postback. Cada venda paga passa a chegar aqui na hora.</p>
+          <div class="copiar"><input type="text" id="ajWebhook" readonly><button type="button" class="btn" id="ajCopiar">Copiar</button></div>
+          <p class="sub" id="ajUltimo" style="margin:12px 0 0"></p>
+        </div>
+        <div class="caixa">
+          <h2>2. Chaves da TulsaPay <small style="color:var(--mudo);font-weight:500">(opcional)</small></h2>
+          <p class="sub">Com as chaves, o programa confere cada venda direto na TulsaPay e consegue puxar as últimas vendas que já aconteceram.</p>
+          <div class="campo"><label for="ajPublica">Chave pública</label><input type="password" id="ajPublica" autocomplete="off"><small id="ajPubAtual"></small></div>
+          <div class="campo"><label for="ajSecreta">Chave secreta</label><input type="password" id="ajSecreta" autocomplete="off"><small id="ajSecAtual"></small></div>
+          <div class="linha-acoes"><button type="button" class="btn principal" id="ajSalvarChaves">Salvar chaves</button><button type="button" class="btn" id="ajImportar">Puxar últimas vendas</button><span id="ajChavesMsg"></span></div>
+        </div>
+      </div>
+      <div class="caixa">
+        <h2>3. Ações</h2>
+        <p class="sub">Para cada ação, escreva as palavras que aparecem no nome do produto da venda (separe por vírgula). Ex.: "goiano, goiânia". Vale para as vendas antigas também.</p>
+        <div class="acoes-ed" id="ajAcoes"></div>
+        <div class="linha-acoes"><button type="button" class="btn" id="ajNovaAcao">+ Nova ação</button><button type="button" class="btn principal" id="ajSalvarAcoes">Salvar ações</button><span id="ajAcoesMsg"></span></div>
+      </div>
+      <div class="caixa">
+        <h2>Últimos avisos recebidos</h2>
+        <p class="sub">Para conferir se a TulsaPay está mandando as vendas.</p>
+        <pre id="ajRegistro" style="margin:0;white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--suave);max-height:240px;overflow:auto">—</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const DIAS_LONGO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const PERIODOS = [['Madrugada', '0h–6h', 0, 6], ['Manhã', '6h–12h', 6, 12], ['Tarde', '12h–18h', 12, 18], ['Noite', '18h–24h', 18, 24]];
+const FUSO = 3 * 3600e3; // Brasília (UTC-3, sem horário de verão)
+const real = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = (n) => n.toLocaleString('pt-BR');
+const hh = (h) => String(h).padStart(2, '0') + 'h';
+
+async function api(url, metodo, corpo) {
+  const r = await fetch(url, { method: metodo || 'GET', headers: corpo ? { 'Content-Type': 'application/json' } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  let j = {}; try { j = await r.json(); } catch {}
+  if (r.status === 401 && url !== '/api/entrar') { mostrarEntrada(false); throw new Error(j.erro || 'Entre de novo.'); }
+  if (!r.ok) throw new Error(j.erro || 'Algo deu errado.');
+  return j;
+}
+
+// ---------- entrada ----------
+let criando = false;
+function mostrarEntrada(precisaCriar) {
+  criando = precisaCriar;
+  $('telaApp').hidden = true; $('telaEntrada').hidden = false;
+  $('entTitulo').textContent = criando ? 'Primeiro acesso' : 'Entrar';
+  $('entTexto').textContent = criando ? 'Digite o código de acesso que recebeu e crie sua senha.' : 'Digite sua senha.';
+  $('entCodigo').hidden = !criando; $('entSenha2').hidden = !criando;
+  $('entSenha').placeholder = criando ? 'Crie uma senha (mín. 6 caracteres)' : 'Senha';
+  $('entBotao').textContent = criando ? 'Criar senha e entrar' : 'Entrar';
+  (criando ? $('entCodigo') : $('entSenha')).focus();
+}
+$('formEntrada').onsubmit = async (e) => {
+  e.preventDefault(); $('entErro').textContent = '';
+  try {
+    if (criando) {
+      if ($('entSenha').value !== $('entSenha2').value) throw new Error('As duas senhas não são iguais.');
+      await api('/api/criar-senha', 'POST', { codigo: $('entCodigo').value, senha: $('entSenha').value });
+    } else await api('/api/entrar', 'POST', { senha: $('entSenha').value });
+    $('entSenha').value = ''; $('entSenha2').value = '';
+    iniciarApp();
+  } catch (err) { $('entErro').textContent = err.message; }
+};
+$('btnSair').onclick = async () => { await api('/api/sair', 'POST').catch(() => {}); mostrarEntrada(false); };
+
+// ---------- navegação ----------
+let vista = 'painel';
+document.querySelector('.nav').onclick = (e) => {
+  const b = e.target.closest('button[data-vista]'); if (!b) return;
+  vista = b.dataset.vista;
+  document.querySelectorAll('.nav button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $('vistaPainel').hidden = vista !== 'painel'; $('vistaAjustes').hidden = vista !== 'ajustes';
+  if (vista === 'ajustes') carregarAjustes(); else carregarPainel();
+};
+
+// ---------- painel ----------
+let dados = null, periodo = 30, metrica = 'n', acaoSel = 'todas';
+function marcar(grupo, attr, valor) { grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(valor)))); }
+$('segPeriodo').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; periodo = Number(b.dataset.p); marcar($('segPeriodo'), 'p', periodo); desenhar(); };
+$('segMetrica').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; metrica = b.dataset.m; marcar($('segMetrica'), 'm', metrica); desenhar(); };
+$('chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; acaoSel = b.dataset.a; desenhar(); };
+
+async function carregarPainel() {
+  try { dados = await api('/api/vendas'); desenhar(); }
+  catch (e) { $('conteudo').innerHTML = '<div class="caixa vazio"><strong>Não consegui carregar</strong>' + esc(e.message) + '</div>'; }
+}
+function vendasFiltradas() {
+  let lista = dados.vendas;
+  if (periodo) {
+    const agora = Date.now();
+    let inicio;
+    if (periodo === 1) { const d = new Date(agora - FUSO); d.setUTCHours(0, 0, 0, 0); inicio = d.getTime() + FUSO; }
+    else inicio = agora - periodo * 864e5;
+    lista = lista.filter((v) => v[0] >= inicio);
+  }
+  return lista;
+}
+function hora(ms) { return new Date(ms - FUSO).getUTCHours(); }
+function diaSemana(ms) { return new Date(ms - FUSO).getUTCDay(); }
+function porHora(lista) { const a = new Array(24).fill(0); for (const v of lista) a[hora(v[0])] += metrica === 'n' ? 1 : v[1]; return a; }
+function melhorJanela(h) { // melhor sequência de 2 horas
+  let best = 0, bi = 0;
+  for (let i = 0; i < 24; i++) { const s = h[i] + h[(i + 1) % 24]; if (s > best) { best = s; bi = i; } }
+  return { ini: bi, fim: (bi + 2) % 24, valor: best };
+}
+function melhorPeriodo(h) {
+  const tot = PERIODOS.map((p) => h.slice(p[2], p[3]).reduce((a, b) => a + b, 0));
+  const i = tot.indexOf(Math.max.apply(null, tot));
+  return { nome: PERIODOS[i][0], tot, i };
+}
+const fmt = (v) => metrica === 'n' ? num(v) + (v === 1 ? ' venda' : ' vendas') : real(v);
+function tom(cor, f) { // f de 0 a 1
+  if (f <= 0) return 'var(--painel2)';
+  return 'color-mix(in srgb, ' + cor + ' ' + Math.round(12 + f * 88) + '%, var(--painel2))';
+}
+
+function desenhar() {
+  if (!dados) return;
+  const acoes = dados.acoes;
+  const corDe = (id) => (acoes.find((a) => a.id === id) || {}).cor || '#64748b';
+  const nomeDe = (id) => (acoes.find((a) => a.id === id) || {}).nome || 'Sem ação';
+  const todas = vendasFiltradas();
+  const contagem = {}; for (const v of todas) contagem[v[2]] = (contagem[v[2]] || 0) + 1;
+
+  if (acaoSel !== 'todas' && !acoes.some((a) => a.id === acaoSel)) acaoSel = 'todas';
+  $('chips').innerHTML = '<button type="button" class="chip" data-a="todas" style="--cor:var(--marca)" aria-pressed="' + (acaoSel === 'todas') + '"><span class="bola"></span>Todas</button>' +
+    acoes.map((a) => '<button type="button" class="chip" data-a="' + esc(a.id) + '" style="--cor:' + a.cor + '" aria-pressed="' + (acaoSel === a.id) + '"><span class="bola"></span>' + esc(a.nome) + ' <small style="opacity:.7">' + num(contagem[a.id] || 0) + '</small></button>').join('');
+
+  const semN = contagem[''] || 0;
+  $('avisoSem').innerHTML = semN && dados.semAcao.length ? '<div class="aviso"><div><strong>' + num(semN) + ' venda(s) sem ação reconhecida.</strong> Em Ajustes, adicione palavras para elas. Nomes que aparecem:<ul>' +
+    dados.semAcao.map((x) => '<li>' + esc(x.titulo) + ' (' + x.n + ')</li>').join('') + '</ul></div></div>' : '';
+
+  if (!dados.vendas.length) {
+    $('conteudo').innerHTML = '<div class="caixa vazio"><svg class="ic" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--marca)"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><strong>Ainda não chegou nenhuma venda</strong>Vá em <b>Ajustes</b>, copie o link do webhook e cole na TulsaPay. Se colocar as chaves, dá para puxar as últimas vendas na hora.</div>';
+    return;
+  }
+  const lista = acaoSel === 'todas' ? todas : todas.filter((v) => v[2] === acaoSel);
+  const cor = acaoSel === 'todas' ? 'var(--marca)' : corDe(acaoSel);
+  if (!lista.length) { $('conteudo').innerHTML = '<div class="caixa vazio"><strong>Nenhuma venda neste período</strong>Escolha um período maior.</div>'; return; }
+
+  const h = porHora(lista), jan = melhorJanela(h), per = melhorPeriodo(h);
+  const dias = new Array(7).fill(0); for (const v of lista) dias[diaSemana(v[0])] += metrica === 'n' ? 1 : v[1];
+  const melhorDia = dias.indexOf(Math.max.apply(null, dias));
+  const totalN = lista.length, totalV = lista.reduce((a, v) => a + v[1], 0);
+  const primeiraData = new Date(dados.vendas[0][0]).toLocaleDateString('pt-BR');
+  let html = '<div class="kpis">' +
+    '<div class="kpi"><small>Vendas pagas</small><strong>' + num(totalN) + '</strong><span>desde ' + primeiraData + (periodo ? ' (no período)' : '') + '</span></div>' +
+    '<div class="kpi"><small>Faturamento</small><strong>' + real(totalV) + '</strong><span>ticket médio ' + real(totalN ? totalV / totalN : 0) + '</span></div>' +
+    '<div class="kpi"><small>Horário mais forte</small><strong>' + hh(jan.ini) + ' – ' + hh(jan.fim) + '</strong><span>' + fmt(jan.valor) + ' nessas 2 horas</span></div>' +
+    '<div class="kpi"><small>Período mais forte</small><strong>' + per.nome + '</strong><span>melhor dia: ' + DIAS_LONGO[melhorDia] + '</span></div></div>';
+
+  // perfil de cada ação
+  const comVenda = acoes.filter((a) => todas.some((v) => v[2] === a.id));
+  if (comVenda.length) {
+    html += '<div class="caixa"><h2>Perfil de cada ação</h2><p class="sub">Cada quadradinho é uma hora do dia. Quanto mais forte a cor, mais aquela ação vende nesse horário (comparando com ela mesma).</p>' +
+      '<div class="pf-cab"><div></div><div class="horas">' + Array.from({ length: 24 }, (_, i) => '<span>' + (i % 3 === 0 ? i : '') + '</span>').join('') + '</div><div></div></div><div class="perfil">';
+    for (const a of comVenda) {
+      const la = todas.filter((v) => v[2] === a.id), ha = porHora(la), max = Math.max.apply(null, ha) || 1;
+      const ja = melhorJanela(ha), pa = melhorPeriodo(ha);
+      html += '<div class="pf" style="--cor:' + a.cor + '"><div class="pf-nome"><i></i><div>' + esc(a.nome) + '<small>' + num(la.length) + ' vendas</small></div></div>' +
+        '<div class="faixa">' + ha.map((x, i) => '<b style="background:' + tom(a.cor, x / max) + '" title="' + hh(i) + ': ' + fmt(x) + '"></b>').join('') + '</div>' +
+        '<div class="pf-txt">Pico <strong>' + hh(ja.ini) + '–' + hh(ja.fim) + '</strong> · mais forte de <strong>' + pa.nome.toLowerCase() + '</strong></div></div>';
+    }
+    html += '</div></div>';
+  }
+
+  // barras por hora
+  const maxH = Math.max.apply(null, h) || 1;
+  const top3 = h.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter((x) => x[0] > 0).map((x) => x[1]);
+  html += '<div class="caixa" style="--cor:' + cor + '"><h2>Vendas por hora' + (acaoSel === 'todas' ? '' : ' · ' + esc(nomeDe(acaoSel))) + '</h2><p class="sub">As 3 horas mais fortes estão destacadas.</p><div class="barras">' +
+    h.map((x, i) => '<div class="barra' + (top3.includes(i) ? ' top' : '') + '" title="' + hh(i) + ': ' + fmt(x) + '">' + (top3.includes(i) ? '<em>' + (metrica === 'n' ? num(x) : Math.round(x / 100).toLocaleString('pt-BR')) + '</em>' : '') + '<b style="height:' + Math.max(2, (x / maxH) * 100) + '%"></b><span>' + i + '</span></div>').join('') + '</div></div>';
+
+  // mapa de calor
+  const m = Array.from({ length: 7 }, () => new Array(24).fill(0));
+  for (const v of lista) m[diaSemana(v[0])][hora(v[0])] += metrica === 'n' ? 1 : v[1];
+  const maxM = Math.max.apply(null, m.flat()) || 1;
+  const ordem = [1, 2, 3, 4, 5, 6, 0];
+  html += '<div class="caixa" style="--cor:' + cor + '"><h2>Dia da semana × hora</h2><p class="sub">Mostra em que dia e horário as vendas se concentram. Passe o mouse para ver o número.</p><div class="mapa"><span></span>' +
+    Array.from({ length: 24 }, (_, i) => '<span class="hh">' + i + '</span>').join('') +
+    ordem.map((d) => '<span class="dia">' + DIAS[d] + '</span>' + m[d].map((x, i) => '<b style="background:' + tom(cor, x / maxM) + '" title="' + DIAS_LONGO[d] + ', ' + hh(i) + ': ' + fmt(x) + '"></b>').join('')).join('') +
+    '</div><div class="legenda">menos <span class="grad"></span> mais</div></div>';
+
+  // períodos por ação
+  if (comVenda.length) {
+    html += '<div class="caixa"><h2>Madrugada, manhã, tarde e noite</h2><p class="sub">Quanto de cada ação acontece em cada parte do dia. Em negrito, a parte mais forte.</p><table><thead><tr><th>Ação</th>' +
+      PERIODOS.map((p) => '<th>' + p[0] + '<span class="periodo-ic">' + p[1] + '</span></th>').join('') + '</tr></thead><tbody>';
+    for (const a of comVenda) {
+      const ha = porHora(todas.filter((v) => v[2] === a.id)), pa = melhorPeriodo(ha), tot = pa.tot.reduce((x, y) => x + y, 0) || 1;
+      html += '<tr style="--cor:' + a.cor + '"><td><b>' + esc(a.nome) + '</b></td>' + pa.tot.map((t, i) => '<td class="' + (i === pa.i ? 'forte' : '') + '">' + Math.round((t / tot) * 100) + '%<div class="bar" style="width:' + Math.round((t / tot) * 100) + '%"></div></td>').join('') + '</tr>';
+    }
+    html += '</tbody></table></div>';
+  }
+  $('conteudo').innerHTML = html;
+}
+
+// ---------- ajustes ----------
+let acoesEd = [];
+async function carregarAjustes() {
+  try {
+    const c = await api('/api/config');
+    $('ajWebhook').value = c.webhook;
+    $('ajUltimo').textContent = c.ultimoWebhook ? 'Último aviso recebido: ' + new Date(c.ultimoWebhook).toLocaleString('pt-BR') + ' · ' + num(c.totalVendas) + ' vendas guardadas' : 'Nenhum aviso recebido ainda.';
+    $('ajPubAtual').textContent = c.tulsa.publica ? 'Salva: ' + c.tulsa.publica : 'Não colocada.';
+    $('ajSecAtual').textContent = c.tulsa.secreta ? 'Salva: ' + c.tulsa.secreta : 'Não colocada.';
+    acoesEd = c.acoes.map((a) => Object.assign({}, a));
+    desenharAcoes();
+    const r = await api('/api/registro');
+    $('ajRegistro').textContent = r.linhas.filter(Boolean).join('\n\n') || 'Nenhum aviso ainda.';
+  } catch (e) { $('ajUltimo').textContent = e.message; }
+}
+function desenharAcoes() {
+  $('ajAcoes').innerHTML = acoesEd.map((a, i) => '<div class="ac" data-i="' + i + '"><input type="color" data-k="cor" value="' + esc(a.cor) + '"><input type="text" data-k="nome" value="' + esc(a.nome) + '" placeholder="Nome"><input type="text" class="pal" data-k="palavras" value="' + esc(a.palavras) + '" placeholder="Palavras (ex.: goiano, goiânia)"><button type="button" class="ib" title="Apagar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>').join('');
+}
+$('ajAcoes').addEventListener('input', (e) => { const r = e.target.closest('.ac'); if (r && e.target.dataset.k) acoesEd[Number(r.dataset.i)][e.target.dataset.k] = e.target.value; });
+$('ajAcoes').addEventListener('click', (e) => { const b = e.target.closest('.ib'); if (!b) return; acoesEd.splice(Number(b.closest('.ac').dataset.i), 1); desenharAcoes(); });
+$('ajNovaAcao').onclick = () => { acoesEd.push({ id: '', nome: '', palavras: '', cor: '#0ea5e9' }); desenharAcoes(); const ins = $('ajAcoes').querySelectorAll('input[data-k=nome]'); ins[ins.length - 1].focus(); };
+$('ajSalvarAcoes').onclick = async () => {
+  $('ajAcoesMsg').textContent = '';
+  try { await api('/api/config', 'PUT', { acoes: acoesEd }); $('ajAcoesMsg').innerHTML = '<span class="ok">Salvo ✓</span>'; carregarAjustes(); }
+  catch (e) { $('ajAcoesMsg').textContent = e.message; }
+};
+$('ajSalvarChaves').onclick = async () => {
+  $('ajChavesMsg').textContent = '';
+  try {
+    await api('/api/config', 'PUT', { publica: $('ajPublica').value, secreta: $('ajSecreta').value });
+    $('ajPublica').value = ''; $('ajSecreta').value = '';
+    $('ajChavesMsg').innerHTML = '<span class="ok">Chaves salvas ✓</span>'; carregarAjustes();
+  } catch (e) { $('ajChavesMsg').textContent = e.message; }
+};
+$('ajImportar').onclick = async () => {
+  const b = $('ajImportar'); b.disabled = true; $('ajChavesMsg').textContent = 'Puxando…';
+  try { const r = await api('/api/importar', 'POST'); $('ajChavesMsg').innerHTML = '<span class="ok">' + r.importadas + ' vendas puxadas ✓</span>'; carregarAjustes(); }
+  catch (e) { $('ajChavesMsg').textContent = e.message; }
+  b.disabled = false;
+};
+$('ajCopiar').onclick = async () => { try { await navigator.clipboard.writeText($('ajWebhook').value); $('ajCopiar').textContent = 'Copiado!'; } catch { $('ajWebhook').select(); } };
+
+// ---------- início ----------
+function iniciarApp() {
+  $('telaEntrada').hidden = true; $('telaApp').hidden = false;
+  if (vista === 'ajustes') carregarAjustes(); else carregarPainel();
+}
+(async () => {
+  try { const e = await api('/api/eu'); if (e.logado) iniciarApp(); else mostrarEntrada(e.precisaCriar); }
+  catch { mostrarEntrada(false); }
+})();
+setInterval(() => { if (!$('telaApp').hidden && vista === 'painel') carregarPainel(); }, 60000);
+</script>
+</body>
+</html>
