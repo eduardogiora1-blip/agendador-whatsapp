@@ -7,11 +7,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M6 17V12M10 17V8M14 17v-6M18 17V6' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --fundo:#f5f6fa; --painel:#fff; --painel2:#f8f9fc; --linha:#e6e8f0; --tinta:#111827; --suave:#4b5563; --mudo:#8a91a3;
-    --marca:#4f46e5; --marca2:#eef0ff; --sombra:0 1px 2px rgba(16,24,40,.04), 0 6px 20px -8px rgba(16,24,40,.12); --raio:18px;
+    --fundo:#f4f5f9; --painel:#fff; --painel2:#f7f8fb; --linha:#e7e9f0; --linha2:#eef0f5; --tinta:#0f172a; --suave:#475569; --mudo:#8a93a6;
+    --marca:#4f46e5; --sombra:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.14); --raio:20px;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --fundo:#0d1017; --painel:#151a23; --painel2:#1b212c; --linha:#262d3a; --tinta:#eef1f6; --suave:#b5bccb; --mudo:#7d8698; --marca:#818cf8; --marca2:#1f2340; --sombra:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -10px rgba(0,0,0,.5); }
+    :root { --fundo:#0b0e14; --painel:#141922; --painel2:#1a202b; --linha:#252c39; --linha2:#1f2530; --tinta:#eef1f6; --suave:#b5bccb; --mudo:#7d8698; --marca:#818cf8; --sombra:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.6); }
   }
   * { box-sizing:border-box; }
   body { margin:0; font:15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--tinta); -webkit-font-smoothing:antialiased; }
@@ -42,76 +42,119 @@
   .nav button { border:0; background:none; padding:7px 14px; border-radius:10px; cursor:pointer; font-weight:600; color:var(--suave); display:flex; gap:7px; align-items:center; }
   .nav button[aria-pressed=true] { background:var(--painel); color:var(--tinta); box-shadow:var(--sombra); }
   .topo .sair { margin-left:auto; }
-  main { max-width:1200px; margin:0 auto; padding:24px 24px 60px; }
-  .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-  .hero h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  main { max-width:1200px; margin:0 auto; padding:26px 24px 60px; }
+  .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  .hero h1 { margin:0; font-size:28px; letter-spacing:-.025em; }
   .hero p { margin:4px 0 0; color:var(--suave); }
 
   /* filtros */
-  .filtros { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
-  .seg { display:flex; gap:2px; background:var(--painel); border:1px solid var(--linha); border-radius:12px; padding:3px; }
+  .filtros { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .seg { display:flex; gap:2px; background:var(--painel); border:1px solid var(--linha); border-radius:12px; padding:3px; box-shadow:var(--sombra); }
   .seg button { border:0; background:none; padding:6px 12px; border-radius:9px; cursor:pointer; font-weight:600; font-size:13.5px; color:var(--suave); }
-  .seg button[aria-pressed=true] { background:var(--marca); color:#fff; }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-  .chip { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px; border:1px solid var(--linha); background:var(--painel); cursor:pointer; font-weight:600; font-size:14px; }
-  .chip .bola { width:10px; height:10px; border-radius:50%; background:var(--cor); }
-  .chip[aria-pressed=true] { background:var(--cor); border-color:var(--cor); color:#fff; }
-  .chip[aria-pressed=true] .bola { background:#fff; }
+  .seg button[aria-pressed=true] { background:var(--tinta); color:var(--painel); }
 
   /* cartões */
   .kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:18px; }
-  .kpi { background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); padding:16px 18px; box-shadow:var(--sombra); }
-  .kpi small { color:var(--mudo); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; }
-  .kpi strong { display:block; font-size:24px; letter-spacing:-.02em; margin-top:4px; }
+  .kpi { background:var(--painel); border:1px solid var(--linha); border-radius:18px; padding:16px 18px; box-shadow:var(--sombra); position:relative; overflow:hidden; }
+  .kpi small { color:var(--mudo); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; }
+  .kpi strong { display:block; font-size:25px; letter-spacing:-.02em; margin-top:6px; font-variant-numeric:tabular-nums; }
   .kpi span { color:var(--suave); font-size:13px; }
-  .caixa { background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); box-shadow:var(--sombra); padding:20px; margin-bottom:18px; }
-  .caixa h2 { margin:0 0 4px; font-size:17px; }
-  .caixa .sub { margin:0 0 16px; color:var(--suave); font-size:14px; }
+  .caixa { background:var(--painel); border:1px solid var(--linha); border-radius:var(--raio); box-shadow:var(--sombra); padding:22px; margin-bottom:18px; }
+  .caixa-cab { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .caixa h2 { margin:0; font-size:17px; letter-spacing:-.01em; }
+  .caixa .sub { margin:3px 0 0; color:var(--suave); font-size:13.5px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 
-  /* perfil por ação */
-  .perfil { display:grid; gap:14px; }
-  .pf { display:grid; grid-template-columns:170px 1fr 220px; gap:16px; align-items:center; }
-  .pf-nome { display:flex; align-items:center; gap:9px; font-weight:700; }
-  .pf-nome i { width:12px; height:12px; border-radius:4px; background:var(--cor); flex:none; }
-  .pf-nome small { display:block; color:var(--mudo); font-weight:500; font-size:12.5px; }
-  .faixa { display:grid; grid-template-columns:repeat(24, 1fr); gap:3px; }
-  .faixa b { height:30px; border-radius:6px; background:var(--cor); }
-  .pf-txt { font-size:13.5px; color:var(--suave); }
-  .pf-txt strong { color:var(--tinta); }
-  .horas { display:grid; grid-template-columns:repeat(24, 1fr); gap:3px; font-size:10.5px; color:var(--mudo); text-align:center; }
-  .pf-cab { display:grid; grid-template-columns:170px 1fr 220px; gap:16px; }
+  /* avatar */
+  .av { width:var(--t, 40px); height:var(--t, 40px); border-radius:calc(var(--t, 40px) * .28); flex:none; display:grid; place-items:center; color:#fff; font-weight:800; font-size:calc(var(--t, 40px) * .42); background:var(--cor); overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,.06); }
+  .av img { width:100%; height:100%; object-fit:cover; display:block; background:#fff; }
+
+  /* ranking */
+  .ranking { display:grid; gap:6px; }
+  .rk { display:grid; grid-template-columns:26px 44px minmax(120px, 190px) 1fr 150px 20px; gap:14px; align-items:center; padding:10px 12px; border-radius:16px; border:1px solid transparent; background:none; cursor:pointer; text-align:left; width:100%; transition:background .15s, border-color .15s, transform .15s; }
+  .rk:hover { background:var(--painel2); border-color:var(--linha); }
+  .rk-pos { font-weight:800; color:var(--mudo); font-size:14px; text-align:center; font-variant-numeric:tabular-nums; }
+  .rk:first-child .rk-pos { color:#f59e0b; }
+  .rk-nome strong { display:block; font-size:15.5px; }
+  .rk-nome small { color:var(--mudo); font-size:12.5px; }
+  .rk-trilho { height:14px; border-radius:99px; background:var(--linha2); overflow:hidden; }
+  .rk-trilho b { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, color-mix(in srgb, var(--cor) 70%, white), var(--cor)); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+  .rk-val { text-align:right; }
+  .rk-val strong { display:block; font-variant-numeric:tabular-nums; font-size:15px; }
+  .rk-val small { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--cor); background:color-mix(in srgb, var(--cor) 12%, transparent); padding:2px 8px; border-radius:99px; }
+  .rk .ic { color:var(--mudo); }
+
+  /* gráfico de barras */
+  .gr { display:grid; grid-template-columns:auto 1fr; grid-template-rows:1fr auto; column-gap:10px; height:var(--h, 260px); }
+  .gr-y { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; font-size:11px; color:var(--mudo); font-variant-numeric:tabular-nums; transform:translateY(-6px); padding-bottom:0; min-width:28px; }
+  .gr-area { position:relative; border-bottom:1px solid var(--linha); }
+  .gr-linhas { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; }
+  .gr-linhas i { border-top:1px dashed var(--linha); }
+  .gr-linhas i:last-child { border-top:0; }
+  .gr-barras { position:absolute; inset:0; display:grid; grid-template-columns:repeat(24, 1fr); gap:var(--gap, 6px); align-items:end; padding:0 2px; }
+  .gr-col { height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; cursor:default; border-radius:8px 8px 0 0; }
+  .gr-col:hover { background:color-mix(in srgb, var(--tinta) 4%, transparent); }
+  .gr-col b { width:100%; display:block; background:var(--cor); min-height:2px; transition:height .5s cubic-bezier(.2,.8,.2,1); }
+  .gr-col b:first-of-type { border-radius:6px 6px 0 0; }
+  .gr-col.fraca b { opacity:.45; }
+  .gr-col em { position:absolute; font-style:normal; font-size:11px; font-weight:800; color:var(--tinta); white-space:nowrap; }
+  .gr-x { grid-column:2; display:grid; grid-template-columns:repeat(24, 1fr); gap:var(--gap, 6px); padding:6px 2px 0; font-size:11px; color:var(--mudo); text-align:center; font-variant-numeric:tabular-nums; }
+  .legenda-acoes { display:flex; gap:12px; flex-wrap:wrap; }
+  .legenda-acoes span { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--suave); }
+  .legenda-acoes span i { width:10px; height:10px; border-radius:3px; background:var(--cor); }
 
   /* mapa de calor */
-  .mapa { display:grid; grid-template-columns:44px repeat(24, 1fr); gap:3px; align-items:center; }
-  .mapa .dia { font-size:12.5px; color:var(--mudo); font-weight:600; }
-  .mapa b { aspect-ratio:1.4; border-radius:6px; background:var(--cor); min-height:18px; position:relative; }
-  .mapa b:hover { outline:2px solid var(--tinta); }
+  .mapa { display:grid; grid-template-columns:40px repeat(24, 1fr); gap:3px; align-items:center; }
+  .mapa .dia { font-size:12px; color:var(--mudo); font-weight:700; }
+  .mapa b { aspect-ratio:1.35; border-radius:6px; min-height:16px; }
+  .mapa b:hover { outline:2px solid var(--tinta); outline-offset:1px; }
   .mapa .hh { font-size:10.5px; color:var(--mudo); text-align:center; }
   .legenda { display:flex; align-items:center; gap:8px; justify-content:flex-end; margin-top:12px; font-size:12px; color:var(--mudo); }
-  .legenda .grad { width:140px; height:10px; border-radius:6px; background:linear-gradient(90deg, color-mix(in srgb, var(--cor) 8%, var(--painel2)), var(--cor)); }
-
-  /* barras por hora */
-  .barras { display:grid; grid-template-columns:repeat(24, 1fr); gap:5px; align-items:end; height:200px; }
-  .barra { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; }
-  .barra b { width:100%; border-radius:7px 7px 3px 3px; background:color-mix(in srgb, var(--cor) 35%, var(--painel2)); min-height:3px; }
-  .barra.top b { background:var(--cor); }
-  .barra span { font-size:10.5px; color:var(--mudo); }
-  .barra em { font-style:normal; font-size:10.5px; font-weight:700; color:var(--tinta); }
+  .legenda .grad { width:140px; height:10px; border-radius:6px; background:linear-gradient(90deg, var(--painel2), var(--cor)); }
 
   /* períodos */
+  .periodos { display:grid; gap:12px; }
+  .pr { display:grid; grid-template-columns:110px 1fr 54px; gap:12px; align-items:center; font-size:14px; }
+  .pr span small { display:block; color:var(--mudo); font-size:12px; }
+  .pr .rk-trilho { height:12px; }
+  .pr strong { text-align:right; font-variant-numeric:tabular-nums; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mudo); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--linha); }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--mudo); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--linha); }
+  th small { display:block; text-transform:none; letter-spacing:0; font-weight:500; }
   td { padding:11px 10px; border-bottom:1px solid var(--linha); }
   tr:last-child td { border-bottom:0; }
-  td .bar { height:6px; border-radius:4px; background:var(--cor); margin-top:5px; opacity:.85; }
+  td .barra-p { height:6px; border-radius:4px; background:var(--cor); margin-top:5px; }
   td.forte { font-weight:800; }
-  .periodo-ic { color:var(--mudo); font-size:12px; font-weight:500; display:block; }
+  td .nm { display:flex; align-items:center; gap:10px; font-weight:700; }
 
   .aviso { display:flex; gap:12px; align-items:flex-start; background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; border-radius:14px; padding:12px 14px; font-size:14px; margin-bottom:18px; }
   @media (prefers-color-scheme: dark) { .aviso { background:#2a1a0e; color:#fdba74; border-color:#5b3416; } }
   .aviso ul { margin:6px 0 0; padding-left:18px; }
   .vazio { text-align:center; padding:50px 20px; color:var(--suave); }
   .vazio strong { display:block; font-size:18px; color:var(--tinta); margin:10px 0 6px; }
+
+  /* detalhe da ação */
+  .det { padding:0; border:0; border-radius:26px; width:min(1040px, calc(100vw - 24px)); max-height:calc(100vh - 24px); background:var(--fundo); color:var(--tinta); box-shadow:0 40px 100px -20px rgba(0,0,0,.55); overflow:auto; }
+  .det::backdrop { background:rgba(10,14,25,.6); backdrop-filter:blur(4px); }
+  .det-cab { position:relative; padding:28px 28px 70px; color:#fff; background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--cor) 70%, white) 0%, var(--cor) 55%, color-mix(in srgb, var(--cor) 75%, black) 100%); }
+  .det-cab .linha1 { display:flex; align-items:center; gap:18px; }
+  .det-cab .av { --t:72px; box-shadow:0 0 0 3px rgba(255,255,255,.5), 0 10px 30px -8px rgba(0,0,0,.4); }
+  .det-cab h2 { margin:0; font-size:30px; letter-spacing:-.02em; }
+  .det-cab p { margin:4px 0 0; opacity:.88; }
+  .det-x { position:absolute; top:18px; right:18px; width:40px; height:40px; border-radius:12px; border:0; background:rgba(255,255,255,.2); color:#fff; cursor:pointer; display:grid; place-items:center; }
+  .det-x:hover { background:rgba(255,255,255,.32); }
+  .det-corpo { padding:0 24px 24px; margin-top:-48px; position:relative; }
+  .det-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:18px; }
+  .det .kpi strong { font-size:22px; }
+  .top5 { display:grid; gap:10px; }
+  .t5 { display:grid; grid-template-columns:30px 62px 1fr auto; gap:10px; align-items:center; font-size:14px; }
+  .t5 .pos { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-weight:800; font-size:12.5px; background:color-mix(in srgb, var(--cor) 14%, transparent); color:var(--cor); }
+  .t5:first-child .pos { background:var(--cor); color:#fff; }
+  .t5 .hr { font-weight:800; font-variant-numeric:tabular-nums; }
+  .t5 strong { font-variant-numeric:tabular-nums; }
+
+  /* dica flutuante */
+  #dica { position:fixed; z-index:100; pointer-events:none; background:var(--tinta); color:var(--painel); padding:7px 10px; border-radius:10px; font-size:12.5px; font-weight:600; white-space:pre; box-shadow:0 10px 24px -8px rgba(0,0,0,.4); transform:translate(-50%, calc(-100% - 12px)); }
 
   /* ajustes */
   .campo { display:grid; gap:6px; margin-bottom:14px; }
@@ -120,27 +163,36 @@
   .copiar { display:flex; gap:8px; }
   .copiar input { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
   .acoes-ed { display:grid; gap:10px; }
-  .ac { display:grid; grid-template-columns:44px 1fr 2fr 40px; gap:10px; align-items:center; }
-  .ac input[type=color] { width:44px; height:40px; border:1px solid var(--linha); border-radius:10px; padding:3px; background:var(--painel); cursor:pointer; }
-  .ib { width:40px; height:40px; border-radius:10px; border:1px solid var(--linha); background:var(--painel); display:grid; place-items:center; cursor:pointer; color:var(--mudo); }
+  .ac { display:grid; grid-template-columns:52px 44px 1fr 2fr 40px; gap:10px; align-items:center; padding:8px; border:1px solid var(--linha); border-radius:16px; background:var(--painel2); }
+  .ac-logo { position:relative; width:52px; height:52px; border:0; padding:0; background:none; cursor:pointer; border-radius:15px; }
+  .ac-logo .av { --t:52px; }
+  .ac-logo::after { content:'Trocar'; position:absolute; inset:0; border-radius:15px; background:rgba(0,0,0,.55); color:#fff; font-size:11px; font-weight:700; display:grid; place-items:center; opacity:0; transition:opacity .15s; }
+  .ac-logo:hover::after { opacity:1; }
+  .ac-tirar { position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%; border:2px solid var(--painel); background:#ef4444; color:#fff; font-size:12px; line-height:1; display:grid; place-items:center; cursor:pointer; z-index:2; }
+  .ac input[type=color] { width:44px; height:42px; border:1px solid var(--linha); border-radius:12px; padding:3px; background:var(--painel); cursor:pointer; }
+  .ib { width:40px; height:40px; border-radius:12px; border:1px solid var(--linha); background:var(--painel); display:grid; place-items:center; cursor:pointer; color:var(--mudo); }
   .ib:hover { color:#dc2626; border-color:#fca5a5; }
   .linha-acoes { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
   .ok { color:#16a34a; font-weight:600; font-size:14px; }
-  .passos { margin:0; padding-left:20px; color:var(--suave); font-size:14px; display:grid; gap:4px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 
   @media (max-width:900px) {
-    .kpis { grid-template-columns:1fr 1fr; }
-    .pf, .pf-cab { grid-template-columns:1fr; gap:6px; }
-    .pf-cab > div:first-child, .pf-cab > div:last-child { display:none; }
+    .kpis, .det-kpis { grid-template-columns:1fr 1fr; }
     .grid2 { grid-template-columns:1fr; }
-    .mapa { grid-template-columns:34px repeat(24, 1fr); gap:2px; }
+    .rk { grid-template-columns:22px 40px 1fr 20px; gap:10px; }
+    .rk .rk-trilho { grid-column:2 / 4; grid-row:2; }
+    .rk .rk-val { grid-column:3 / 5; grid-row:1; }
+    .rk .ic { display:none; }
+    .mapa { grid-template-columns:32px repeat(24, 1fr); gap:2px; }
     .mapa .hh:nth-child(odd) { visibility:hidden; }
-    .barras { gap:2px; }
-    .barra span, .barra em { font-size:9px; }
+    .gr { --gap:2px; }
+    .gr-x span:nth-child(odd) { visibility:hidden; }
+    .gr-col em { display:none; }
     main, .topo-in { padding-left:14px; padding-right:14px; }
-    .ac { grid-template-columns:44px 1fr 40px; }
+    .ac { grid-template-columns:52px 44px 1fr 40px; }
     .ac .pal { grid-column:1 / -1; }
+    .det-corpo { padding:0 14px 14px; }
+    .det-cab { padding:22px 18px 66px; }
+    .det-cab h2 { font-size:24px; }
   }
 </style>
 </head>
@@ -164,58 +216,62 @@
     <div class="marca"><span class="marca-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M6 17V12M10 17V8M14 17v-6M18 17V6"/></svg></span>Horários de Venda</div>
     <nav class="nav">
       <button type="button" data-vista="painel" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Painel</button>
-      <button type="button" data-vista="ajustes" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+      <button type="button" data-vista="ajustes" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Ajustes</button>
     </nav>
     <button type="button" class="btn sair" id="btnSair">Sair</button>
   </div></header>
 
   <main>
     <section id="vistaPainel">
-      <div class="hero"><div><h1>Quando suas ações vendem</h1><p>Vendas pagas por horário, no horário de Brasília.</p></div></div>
-      <div class="filtros">
-        <div class="seg" id="segPeriodo">
-          <button type="button" data-p="1">Hoje</button><button type="button" data-p="7">7 dias</button><button type="button" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="90">90 dias</button><button type="button" data-p="0">Tudo</button>
-        </div>
-        <div class="seg" id="segMetrica">
-          <button type="button" data-m="n" aria-pressed="true">Quantidade</button><button type="button" data-m="v">Faturamento</button>
+      <div class="hero">
+        <div><h1>Quando suas ações vendem</h1><p>Vendas pagas por horário (horário de Brasília). Clique numa ação para ver o gráfico dela.</p></div>
+        <div class="filtros">
+          <div class="seg" id="segPeriodo">
+            <button type="button" data-p="1">Hoje</button><button type="button" data-p="7">7 dias</button><button type="button" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="90">90 dias</button><button type="button" data-p="0">Tudo</button>
+          </div>
+          <div class="seg" id="segMetrica">
+            <button type="button" data-m="n" aria-pressed="true">Quantidade</button><button type="button" data-m="v">Faturamento</button>
+          </div>
         </div>
       </div>
-      <div class="chips" id="chips"></div>
       <div id="avisoSem"></div>
       <div id="conteudo"><div class="vazio">Carregando…</div></div>
     </section>
 
     <section id="vistaAjustes" hidden>
-      <div class="hero"><div><h1>Ajustes</h1><p>Ligue a TulsaPay e diga como reconhecer cada ação.</p></div></div>
+      <div class="hero"><div><h1>Ajustes</h1><p>Logos, cores, palavras de cada ação e ligação com a TulsaPay.</p></div></div>
+      <div class="caixa">
+        <div class="caixa-cab"><div><h2>Ações</h2><p class="sub">Clique no quadrado para colocar a logo. Escolha a cor e escreva as palavras que aparecem no nome do produto da venda (separe por vírgula).</p></div></div>
+        <div class="acoes-ed" id="ajAcoes"></div>
+        <input type="file" id="arqLogo" accept="image/*" hidden>
+        <div class="linha-acoes"><button type="button" class="btn" id="ajNovaAcao">+ Nova ação</button><button type="button" class="btn principal" id="ajSalvarAcoes">Salvar ações</button><span id="ajAcoesMsg"></span></div>
+      </div>
       <div class="grid2">
         <div class="caixa">
-          <h2>1. Link do webhook</h2>
-          <p class="sub">Cole este link na TulsaPay, no lugar de webhooks / postback. Cada venda paga passa a chegar aqui na hora.</p>
+          <h2>Link do webhook</h2>
+          <p class="sub" style="margin-bottom:14px">Cole este link na TulsaPay, em webhooks / postback. Cada venda paga chega aqui na hora.</p>
           <div class="copiar"><input type="text" id="ajWebhook" readonly><button type="button" class="btn" id="ajCopiar">Copiar</button></div>
-          <p class="sub" id="ajUltimo" style="margin:12px 0 0"></p>
+          <p class="sub" id="ajUltimo" style="margin-top:12px"></p>
         </div>
         <div class="caixa">
-          <h2>2. Chaves da TulsaPay <small style="color:var(--mudo);font-weight:500">(opcional)</small></h2>
-          <p class="sub">Com as chaves, o programa confere cada venda direto na TulsaPay e consegue puxar as últimas vendas que já aconteceram.</p>
+          <h2>Chaves da TulsaPay <small style="color:var(--mudo);font-weight:500">(opcional)</small></h2>
+          <p class="sub" style="margin-bottom:14px">Com as chaves, cada venda é conferida na TulsaPay e dá para puxar as últimas vendas que já aconteceram.</p>
           <div class="campo"><label for="ajPublica">Chave pública</label><input type="password" id="ajPublica" autocomplete="off"><small id="ajPubAtual"></small></div>
           <div class="campo"><label for="ajSecreta">Chave secreta</label><input type="password" id="ajSecreta" autocomplete="off"><small id="ajSecAtual"></small></div>
           <div class="linha-acoes"><button type="button" class="btn principal" id="ajSalvarChaves">Salvar chaves</button><button type="button" class="btn" id="ajImportar">Puxar últimas vendas</button><span id="ajChavesMsg"></span></div>
         </div>
       </div>
       <div class="caixa">
-        <h2>3. Ações</h2>
-        <p class="sub">Para cada ação, escreva as palavras que aparecem no nome do produto da venda (separe por vírgula). Ex.: "goiano, goiânia". Vale para as vendas antigas também.</p>
-        <div class="acoes-ed" id="ajAcoes"></div>
-        <div class="linha-acoes"><button type="button" class="btn" id="ajNovaAcao">+ Nova ação</button><button type="button" class="btn principal" id="ajSalvarAcoes">Salvar ações</button><span id="ajAcoesMsg"></span></div>
-      </div>
-      <div class="caixa">
         <h2>Últimos avisos recebidos</h2>
-        <p class="sub">Para conferir se a TulsaPay está mandando as vendas.</p>
+        <p class="sub" style="margin-bottom:12px">Para conferir se a TulsaPay está mandando as vendas.</p>
         <pre id="ajRegistro" style="margin:0;white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--suave);max-height:240px;overflow:auto">—</pre>
       </div>
     </section>
   </main>
 </div>
+
+<dialog id="det" class="det"><div id="detIn"></div></dialog>
+<div id="dica" hidden></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -223,10 +279,16 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const DIAS_LONGO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const PERIODOS = [['Madrugada', '0h–6h', 0, 6], ['Manhã', '6h–12h', 6, 12], ['Tarde', '12h–18h', 12, 18], ['Noite', '18h–24h', 18, 24]];
-const FUSO = 3 * 3600e3; // Brasília (UTC-3, sem horário de verão)
+const FUSO = 3 * 3600e3; // Brasília (UTC-3)
 const real = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const num = (n) => n.toLocaleString('pt-BR');
+const num = (n) => Math.round(n).toLocaleString('pt-BR');
 const hh = (h) => String(h).padStart(2, '0') + 'h';
+const ICO = {
+  seta: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  x: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  relogio: '<svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lixo: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+};
 
 async function api(url, metodo, corpo) {
   const r = await fetch(url, { method: metodo || 'GET', headers: corpo ? { 'Content-Type': 'application/json' } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
@@ -235,6 +297,20 @@ async function api(url, metodo, corpo) {
   if (!r.ok) throw new Error(j.erro || 'Algo deu errado.');
   return j;
 }
+function av(a, t) {
+  const st = ' style="--cor:' + esc(a.cor) + (t ? ';--t:' + t + 'px' : '') + '"';
+  if (a.logo) return '<span class="av"' + st + '><img src="/api/logo/' + esc(a.id) + '?v=' + a.logo + '" alt=""></span>';
+  return '<span class="av"' + st + '>' + esc((a.nome || '?').trim().charAt(0).toUpperCase()) + '</span>';
+}
+
+// ---------- dica flutuante ----------
+document.addEventListener('mousemove', (e) => {
+  const el = e.target.closest && e.target.closest('[data-dica]');
+  const d = $('dica');
+  if (!el) { d.hidden = true; return; }
+  d.textContent = el.dataset.dica; d.hidden = false;
+  d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+});
 
 // ---------- entrada ----------
 let criando = false;
@@ -271,12 +347,11 @@ document.querySelector('.nav').onclick = (e) => {
   if (vista === 'ajustes') carregarAjustes(); else carregarPainel();
 };
 
-// ---------- painel ----------
-let dados = null, periodo = 30, metrica = 'n', acaoSel = 'todas';
+// ---------- contas ----------
+let dados = null, periodo = 30, metrica = 'n', abertaId = null;
 function marcar(grupo, attr, valor) { grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(valor)))); }
 $('segPeriodo').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; periodo = Number(b.dataset.p); marcar($('segPeriodo'), 'p', periodo); desenhar(); };
 $('segMetrica').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; metrica = b.dataset.m; marcar($('segMetrica'), 'm', metrica); desenhar(); };
-$('chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; acaoSel = b.dataset.a; desenhar(); };
 
 async function carregarPainel() {
   try { dados = await api('/api/vendas'); desenhar(); }
@@ -293,106 +368,171 @@ function vendasFiltradas() {
   }
   return lista;
 }
-function hora(ms) { return new Date(ms - FUSO).getUTCHours(); }
-function diaSemana(ms) { return new Date(ms - FUSO).getUTCDay(); }
-function porHora(lista) { const a = new Array(24).fill(0); for (const v of lista) a[hora(v[0])] += metrica === 'n' ? 1 : v[1]; return a; }
-function melhorJanela(h) { // melhor sequência de 2 horas
+const hora = (ms) => new Date(ms - FUSO).getUTCHours();
+const diaSemana = (ms) => new Date(ms - FUSO).getUTCDay();
+const peso = (v) => (metrica === 'n' ? 1 : v[1]);
+function porHora(lista) { const a = new Array(24).fill(0); for (const v of lista) a[hora(v[0])] += peso(v); return a; }
+function melhorJanela(h) {
   let best = 0, bi = 0;
   for (let i = 0; i < 24; i++) { const s = h[i] + h[(i + 1) % 24]; if (s > best) { best = s; bi = i; } }
   return { ini: bi, fim: (bi + 2) % 24, valor: best };
 }
-function melhorPeriodo(h) {
+function porPeriodo(h) {
   const tot = PERIODOS.map((p) => h.slice(p[2], p[3]).reduce((a, b) => a + b, 0));
   const i = tot.indexOf(Math.max.apply(null, tot));
   return { nome: PERIODOS[i][0], tot, i };
 }
-const fmt = (v) => metrica === 'n' ? num(v) + (v === 1 ? ' venda' : ' vendas') : real(v);
-function tom(cor, f) { // f de 0 a 1
-  if (f <= 0) return 'var(--painel2)';
-  return 'color-mix(in srgb, ' + cor + ' ' + Math.round(12 + f * 88) + '%, var(--painel2))';
+const fmt = (v) => (metrica === 'n' ? num(v) + (v === 1 ? ' venda' : ' vendas') : real(v));
+function curto(v) {
+  if (metrica === 'n') return num(v);
+  const r = v / 100;
+  if (r >= 1e6) return 'R$' + (r / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'mi';
+  if (r >= 1e3) return 'R$' + (r / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'mil';
+  return 'R$' + Math.round(r);
+}
+function tetoBonito(m) { // 4 faixas com números redondos
+  if (m <= 0) return metrica === 'n' ? 4 : 400;
+  const alvo = m / 4, p = Math.pow(10, Math.floor(Math.log10(alvo)));
+  let passo = 10 * p;
+  for (const f of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10]) if (f * p >= alvo) { passo = f * p; break; }
+  if (metrica === 'n') passo = Math.max(1, Math.ceil(passo));
+  else passo = Math.max(100, Math.ceil(passo / 100) * 100);
+  return passo * 4;
+}
+function tom(cor, f) { return f <= 0 ? 'var(--painel2)' : 'color-mix(in srgb, ' + cor + ' ' + Math.round(10 + f * 90) + '%, var(--painel2))'; }
+
+// Gráfico de barras: series = [{ cor, nome, vals[24] }] (empilhadas quando houver mais de uma)
+function grafico(series, opcoes) {
+  opcoes = opcoes || {};
+  const tot = new Array(24).fill(0);
+  series.forEach((s) => s.vals.forEach((x, i) => { tot[i] += x; }));
+  const teto = tetoBonito(Math.max.apply(null, tot));
+  const destaque = opcoes.destaque ? tot.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter((x) => x[0] > 0).map((x) => x[1]) : [];
+  let h = '<div class="gr" style="--h:' + (opcoes.altura || 260) + 'px"><div class="gr-y">' + [1, .75, .5, .25, 0].map((f) => '<span>' + curto(teto * f) + '</span>').join('') + '</div>' +
+    '<div class="gr-area"><div class="gr-linhas"><i></i><i></i><i></i><i></i><i></i></div><div class="gr-barras">';
+  for (let i = 0; i < 24; i++) {
+    const partes = series.filter((s) => s.vals[i] > 0);
+    const dica = hh(i) + ' – ' + hh((i + 1) % 24) + '\n' + (series.length > 1 ? partes.map((s) => s.nome + ': ' + fmt(s.vals[i])).join('\n') + (partes.length > 1 ? '\nTotal: ' + fmt(tot[i]) : '') : fmt(tot[i]));
+    const fraca = opcoes.destaque && destaque.length && !destaque.includes(i);
+    h += '<div class="gr-col' + (fraca ? ' fraca' : '') + '" data-dica="' + esc(tot[i] ? dica : hh(i) + ': nada') + '">';
+    if (destaque.includes(i)) h += '<em style="bottom:calc(' + (tot[i] / teto) * 100 + '% + 4px)">' + curto(tot[i]) + '</em>';
+    partes.slice().reverse().forEach((s) => { h += '<b style="--cor:' + s.cor + ';height:' + (s.vals[i] / teto) * 100 + '%"></b>'; });
+    h += '</div>';
+  }
+  h += '</div></div><div class="gr-x">' + Array.from({ length: 24 }, (_, i) => '<span>' + i + '</span>').join('') + '</div></div>';
+  return h;
+}
+function mapaCalor(lista, cor) {
+  const m = Array.from({ length: 7 }, () => new Array(24).fill(0));
+  for (const v of lista) m[diaSemana(v[0])][hora(v[0])] += peso(v);
+  const max = Math.max.apply(null, m.flat()) || 1;
+  return '<div class="mapa"><span></span>' + Array.from({ length: 24 }, (_, i) => '<span class="hh">' + i + '</span>').join('') +
+    [1, 2, 3, 4, 5, 6, 0].map((d) => '<span class="dia">' + DIAS[d] + '</span>' + m[d].map((x, i) => '<b style="background:' + tom(cor, x / max) + '" data-dica="' + esc(DIAS_LONGO[d] + ', ' + hh(i) + '\n' + fmt(x)) + '"></b>').join('')).join('') +
+    '</div><div class="legenda" style="--cor:' + cor + '">menos <span class="grad"></span> mais</div>';
 }
 
 function desenhar() {
   if (!dados) return;
   const acoes = dados.acoes;
-  const corDe = (id) => (acoes.find((a) => a.id === id) || {}).cor || '#64748b';
-  const nomeDe = (id) => (acoes.find((a) => a.id === id) || {}).nome || 'Sem ação';
   const todas = vendasFiltradas();
-  const contagem = {}; for (const v of todas) contagem[v[2]] = (contagem[v[2]] || 0) + 1;
-
-  if (acaoSel !== 'todas' && !acoes.some((a) => a.id === acaoSel)) acaoSel = 'todas';
-  $('chips').innerHTML = '<button type="button" class="chip" data-a="todas" style="--cor:var(--marca)" aria-pressed="' + (acaoSel === 'todas') + '"><span class="bola"></span>Todas</button>' +
-    acoes.map((a) => '<button type="button" class="chip" data-a="' + esc(a.id) + '" style="--cor:' + a.cor + '" aria-pressed="' + (acaoSel === a.id) + '"><span class="bola"></span>' + esc(a.nome) + ' <small style="opacity:.7">' + num(contagem[a.id] || 0) + '</small></button>').join('');
-
-  const semN = contagem[''] || 0;
+  const semN = todas.filter((v) => !v[2]).length;
   $('avisoSem').innerHTML = semN && dados.semAcao.length ? '<div class="aviso"><div><strong>' + num(semN) + ' venda(s) sem ação reconhecida.</strong> Em Ajustes, adicione palavras para elas. Nomes que aparecem:<ul>' +
     dados.semAcao.map((x) => '<li>' + esc(x.titulo) + ' (' + x.n + ')</li>').join('') + '</ul></div></div>' : '';
 
   if (!dados.vendas.length) {
-    $('conteudo').innerHTML = '<div class="caixa vazio"><svg class="ic" viewBox="0 0 24 24" style="width:36px;height:36px;color:var(--marca)"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><strong>Ainda não chegou nenhuma venda</strong>Vá em <b>Ajustes</b>, copie o link do webhook e cole na TulsaPay. Se colocar as chaves, dá para puxar as últimas vendas na hora.</div>';
+    $('conteudo').innerHTML = '<div class="caixa vazio"><svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--marca)"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><strong>Ainda não chegou nenhuma venda</strong>Vá em <b>Ajustes</b>, copie o link do webhook e cole na TulsaPay. Com as chaves, dá para puxar as últimas vendas na hora.</div>';
     return;
   }
-  const lista = acaoSel === 'todas' ? todas : todas.filter((v) => v[2] === acaoSel);
-  const cor = acaoSel === 'todas' ? 'var(--marca)' : corDe(acaoSel);
-  if (!lista.length) { $('conteudo').innerHTML = '<div class="caixa vazio"><strong>Nenhuma venda neste período</strong>Escolha um período maior.</div>'; return; }
+  if (!todas.length) { $('conteudo').innerHTML = '<div class="caixa vazio"><strong>Nenhuma venda neste período</strong>Escolha um período maior.</div>'; return; }
 
-  const h = porHora(lista), jan = melhorJanela(h), per = melhorPeriodo(h);
-  const dias = new Array(7).fill(0); for (const v of lista) dias[diaSemana(v[0])] += metrica === 'n' ? 1 : v[1];
+  const h = porHora(todas), jan = melhorJanela(h), per = porPeriodo(h);
+  const dias = new Array(7).fill(0); for (const v of todas) dias[diaSemana(v[0])] += peso(v);
   const melhorDia = dias.indexOf(Math.max.apply(null, dias));
-  const totalN = lista.length, totalV = lista.reduce((a, v) => a + v[1], 0);
-  const primeiraData = new Date(dados.vendas[0][0]).toLocaleDateString('pt-BR');
+  const totalN = todas.length, totalV = todas.reduce((a, v) => a + v[1], 0);
   let html = '<div class="kpis">' +
-    '<div class="kpi"><small>Vendas pagas</small><strong>' + num(totalN) + '</strong><span>desde ' + primeiraData + (periodo ? ' (no período)' : '') + '</span></div>' +
+    '<div class="kpi"><small>Vendas pagas</small><strong>' + num(totalN) + '</strong><span>' + (periodo ? 'no período' : 'desde ' + new Date(dados.vendas[0][0]).toLocaleDateString('pt-BR')) + '</span></div>' +
     '<div class="kpi"><small>Faturamento</small><strong>' + real(totalV) + '</strong><span>ticket médio ' + real(totalN ? totalV / totalN : 0) + '</span></div>' +
     '<div class="kpi"><small>Horário mais forte</small><strong>' + hh(jan.ini) + ' – ' + hh(jan.fim) + '</strong><span>' + fmt(jan.valor) + ' nessas 2 horas</span></div>' +
     '<div class="kpi"><small>Período mais forte</small><strong>' + per.nome + '</strong><span>melhor dia: ' + DIAS_LONGO[melhorDia] + '</span></div></div>';
 
-  // perfil de cada ação
-  const comVenda = acoes.filter((a) => todas.some((v) => v[2] === a.id));
-  if (comVenda.length) {
-    html += '<div class="caixa"><h2>Perfil de cada ação</h2><p class="sub">Cada quadradinho é uma hora do dia. Quanto mais forte a cor, mais aquela ação vende nesse horário (comparando com ela mesma).</p>' +
-      '<div class="pf-cab"><div></div><div class="horas">' + Array.from({ length: 24 }, (_, i) => '<span>' + (i % 3 === 0 ? i : '') + '</span>').join('') + '</div><div></div></div><div class="perfil">';
-    for (const a of comVenda) {
-      const la = todas.filter((v) => v[2] === a.id), ha = porHora(la), max = Math.max.apply(null, ha) || 1;
-      const ja = melhorJanela(ha), pa = melhorPeriodo(ha);
-      html += '<div class="pf" style="--cor:' + a.cor + '"><div class="pf-nome"><i></i><div>' + esc(a.nome) + '<small>' + num(la.length) + ' vendas</small></div></div>' +
-        '<div class="faixa">' + ha.map((x, i) => '<b style="background:' + tom(a.cor, x / max) + '" title="' + hh(i) + ': ' + fmt(x) + '"></b>').join('') + '</div>' +
-        '<div class="pf-txt">Pico <strong>' + hh(ja.ini) + '–' + hh(ja.fim) + '</strong> · mais forte de <strong>' + pa.nome.toLowerCase() + '</strong></div></div>';
-    }
-    html += '</div></div>';
-  }
+  // ranking
+  const linhas = acoes.map((a) => {
+    const la = todas.filter((v) => v[2] === a.id);
+    const ha = porHora(la);
+    return { a, la, val: la.reduce((s, v) => s + peso(v), 0), fat: la.reduce((s, v) => s + v[1], 0), jan: melhorJanela(ha) };
+  }).filter((l) => l.la.length).sort((x, y) => y.val - x.val);
+  const maxR = linhas.length ? linhas[0].val : 1;
+  html += '<div class="caixa"><div class="caixa-cab"><div><h2>Qual ação vende mais</h2><p class="sub">Clique numa ação para abrir o gráfico completo de horários dela.</p></div></div><div class="ranking">' +
+    (linhas.length ? linhas.map((l, i) => '<button type="button" class="rk" data-acao="' + esc(l.a.id) + '" style="--cor:' + l.a.cor + '">' +
+      '<span class="rk-pos">' + (i + 1) + '</span>' + av(l.a, 44) +
+      '<span class="rk-nome"><strong>' + esc(l.a.nome) + '</strong><small>' + num(l.la.length) + ' vendas · ' + real(l.fat) + '</small></span>' +
+      '<span class="rk-trilho"><b style="width:' + Math.max(2, (l.val / maxR) * 100) + '%"></b></span>' +
+      '<span class="rk-val"><strong>' + fmt(l.val) + '</strong><small>' + ICO.relogio + 'pico ' + hh(l.jan.ini) + '–' + hh(l.jan.fim) + '</small></span>' + ICO.seta + '</button>').join('')
+      : '<div class="vazio" style="padding:20px">Nenhuma venda reconhecida neste período.</div>') + '</div></div>';
 
-  // barras por hora
-  const maxH = Math.max.apply(null, h) || 1;
-  const top3 = h.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter((x) => x[0] > 0).map((x) => x[1]);
-  html += '<div class="caixa" style="--cor:' + cor + '"><h2>Vendas por hora' + (acaoSel === 'todas' ? '' : ' · ' + esc(nomeDe(acaoSel))) + '</h2><p class="sub">As 3 horas mais fortes estão destacadas.</p><div class="barras">' +
-    h.map((x, i) => '<div class="barra' + (top3.includes(i) ? ' top' : '') + '" title="' + hh(i) + ': ' + fmt(x) + '">' + (top3.includes(i) ? '<em>' + (metrica === 'n' ? num(x) : Math.round(x / 100).toLocaleString('pt-BR')) + '</em>' : '') + '<b style="height:' + Math.max(2, (x / maxH) * 100) + '%"></b><span>' + i + '</span></div>').join('') + '</div></div>';
+  // todas por hora (empilhado)
+  const series = linhas.map((l) => ({ cor: l.a.cor, nome: l.a.nome, vals: porHora(l.la) }));
+  const sem = todas.filter((v) => !v[2]);
+  if (sem.length) series.push({ cor: '#94a3b8', nome: 'Sem ação', vals: porHora(sem) });
+  html += '<div class="caixa"><div class="caixa-cab"><div><h2>Vendas por hora</h2><p class="sub">Todas as ações juntas, cada cor é uma ação. Passe o mouse nas barras.</p></div><div class="legenda-acoes">' +
+    series.map((s) => '<span style="--cor:' + s.cor + '"><i></i>' + esc(s.nome) + '</span>').join('') + '</div></div>' + grafico(series, { altura: 280 }) + '</div>';
 
-  // mapa de calor
-  const m = Array.from({ length: 7 }, () => new Array(24).fill(0));
-  for (const v of lista) m[diaSemana(v[0])][hora(v[0])] += metrica === 'n' ? 1 : v[1];
-  const maxM = Math.max.apply(null, m.flat()) || 1;
-  const ordem = [1, 2, 3, 4, 5, 6, 0];
-  html += '<div class="caixa" style="--cor:' + cor + '"><h2>Dia da semana × hora</h2><p class="sub">Mostra em que dia e horário as vendas se concentram. Passe o mouse para ver o número.</p><div class="mapa"><span></span>' +
-    Array.from({ length: 24 }, (_, i) => '<span class="hh">' + i + '</span>').join('') +
-    ordem.map((d) => '<span class="dia">' + DIAS[d] + '</span>' + m[d].map((x, i) => '<b style="background:' + tom(cor, x / maxM) + '" title="' + DIAS_LONGO[d] + ', ' + hh(i) + ': ' + fmt(x) + '"></b>').join('')).join('') +
-    '</div><div class="legenda">menos <span class="grad"></span> mais</div></div>';
+  // mapa + períodos
+  html += '<div class="grid2"><div class="caixa"><div class="caixa-cab"><div><h2>Dia da semana × hora</h2><p class="sub">Onde as vendas se concentram.</p></div></div>' + mapaCalor(todas, 'var(--marca)') + '</div>';
+  html += '<div class="caixa"><div class="caixa-cab"><div><h2>Parte do dia mais forte</h2><p class="sub">Porcentagem das vendas de cada ação.</p></div></div><table><thead><tr><th>Ação</th>' +
+    PERIODOS.map((p) => '<th>' + p[0] + '<small>' + p[1] + '</small></th>').join('') + '</tr></thead><tbody>' +
+    linhas.map((l) => {
+      const pa = porPeriodo(porHora(l.la)), t = pa.tot.reduce((x, y) => x + y, 0) || 1;
+      return '<tr style="--cor:' + l.a.cor + '"><td><span class="nm">' + av(l.a, 26) + esc(l.a.nome) + '</span></td>' + pa.tot.map((x, i) => '<td class="' + (i === pa.i ? 'forte' : '') + '">' + Math.round((x / t) * 100) + '%<div class="barra-p" style="width:' + Math.round((x / t) * 100) + '%"></div></td>').join('') + '</tr>';
+    }).join('') + '</tbody></table></div></div>';
 
-  // períodos por ação
-  if (comVenda.length) {
-    html += '<div class="caixa"><h2>Madrugada, manhã, tarde e noite</h2><p class="sub">Quanto de cada ação acontece em cada parte do dia. Em negrito, a parte mais forte.</p><table><thead><tr><th>Ação</th>' +
-      PERIODOS.map((p) => '<th>' + p[0] + '<span class="periodo-ic">' + p[1] + '</span></th>').join('') + '</tr></thead><tbody>';
-    for (const a of comVenda) {
-      const ha = porHora(todas.filter((v) => v[2] === a.id)), pa = melhorPeriodo(ha), tot = pa.tot.reduce((x, y) => x + y, 0) || 1;
-      html += '<tr style="--cor:' + a.cor + '"><td><b>' + esc(a.nome) + '</b></td>' + pa.tot.map((t, i) => '<td class="' + (i === pa.i ? 'forte' : '') + '">' + Math.round((t / tot) * 100) + '%<div class="bar" style="width:' + Math.round((t / tot) * 100) + '%"></div></td>').join('') + '</tr>';
-    }
-    html += '</tbody></table></div>';
-  }
   $('conteudo').innerHTML = html;
+  if (abertaId && $('det').open) abrirAcao(abertaId);
 }
+$('conteudo').addEventListener('click', (e) => { const b = e.target.closest('.rk'); if (b) abrirAcao(b.dataset.acao); });
+
+// ---------- detalhe de uma ação ----------
+function abrirAcao(id) {
+  const a = dados.acoes.find((x) => x.id === id); if (!a) return;
+  abertaId = id;
+  const la = vendasFiltradas().filter((v) => v[2] === id);
+  const h = porHora(la), jan = melhorJanela(h), per = porPeriodo(h);
+  const dias = new Array(7).fill(0); for (const v of la) dias[diaSemana(v[0])] += peso(v);
+  const melhorDia = dias.indexOf(Math.max.apply(null, dias));
+  const n = la.length, fat = la.reduce((s, v) => s + v[1], 0);
+  const top = h.map((x, i) => [x, i]).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0]).slice(0, 5);
+  const maxTop = top.length ? top[0][0] : 1;
+  const totP = per.tot.reduce((x, y) => x + y, 0) || 1;
+  const nomePeriodo = { 1: 'hoje', 7: 'últimos 7 dias', 30: 'últimos 30 dias', 90: 'últimos 90 dias', 0: 'todo o período' }[periodo];
+  $('det').style.setProperty('--cor', a.cor);
+  $('detIn').innerHTML =
+    '<div class="det-cab"><button type="button" class="det-x" id="detX" aria-label="Fechar">' + ICO.x + '</button>' +
+      '<div class="linha1">' + av(a, 72) + '<div><h2>' + esc(a.nome) + '</h2><p>' + num(n) + ' vendas · ' + real(fat) + ' · ' + nomePeriodo + '</p></div></div></div>' +
+    '<div class="det-corpo">' +
+      '<div class="det-kpis">' +
+        '<div class="kpi"><small>Horário mais forte</small><strong>' + hh(jan.ini) + ' – ' + hh(jan.fim) + '</strong><span>' + fmt(jan.valor) + '</span></div>' +
+        '<div class="kpi"><small>Parte do dia</small><strong>' + per.nome + '</strong><span>' + Math.round((per.tot[per.i] / totP) * 100) + '% das vendas</span></div>' +
+        '<div class="kpi"><small>Melhor dia</small><strong style="text-transform:capitalize">' + DIAS_LONGO[melhorDia] + '</strong><span>' + fmt(dias[melhorDia]) + '</span></div>' +
+        '<div class="kpi"><small>Ticket médio</small><strong>' + real(n ? fat / n : 0) + '</strong><span>por venda</span></div>' +
+      '</div>' +
+      (n ? '<div class="caixa"><div class="caixa-cab"><div><h2>Vendas por hora</h2><p class="sub">As 3 horas mais fortes estão destacadas. Passe o mouse nas barras.</p></div></div>' + grafico([{ cor: a.cor, nome: a.nome, vals: h }], { destaque: true, altura: 300 }) + '</div>' +
+      '<div class="grid2">' +
+        '<div class="caixa"><div class="caixa-cab"><div><h2>Melhores horários</h2><p class="sub">As 5 horas que mais vendem.</p></div></div><div class="top5">' +
+          top.map((t, i) => '<div class="t5"><span class="pos">' + (i + 1) + '</span><span class="hr">' + hh(t[1]) + '–' + hh((t[1] + 1) % 24) + '</span><span class="rk-trilho"><b style="width:' + (t[0] / maxTop) * 100 + '%"></b></span><strong>' + fmt(t[0]) + '</strong></div>').join('') + '</div></div>' +
+        '<div class="caixa"><div class="caixa-cab"><div><h2>Parte do dia</h2><p class="sub">Como as vendas se dividem ao longo do dia.</p></div></div><div class="periodos">' +
+          PERIODOS.map((p, i) => '<div class="pr"><span><b>' + p[0] + '</b><small>' + p[1] + '</small></span><span class="rk-trilho"><b style="width:' + (per.tot[i] / totP) * 100 + '%"></b></span><strong>' + Math.round((per.tot[i] / totP) * 100) + '%</strong></div>').join('') + '</div></div>' +
+      '</div>' +
+      '<div class="caixa"><div class="caixa-cab"><div><h2>Dia da semana × hora</h2><p class="sub">Em que dia e horário essa ação vende mais.</p></div></div>' + mapaCalor(la, a.cor) + '</div>'
+      : '<div class="caixa vazio"><strong>Sem vendas neste período</strong>Escolha um período maior.</div>') +
+    '</div>';
+  $('detX').onclick = () => $('det').close();
+  if (!$('det').open) { $('det').showModal(); $('det').scrollTop = 0; }
+}
+$('det').addEventListener('click', (e) => { if (e.target === $('det')) $('det').close(); });
+$('det').addEventListener('close', () => { abertaId = null; $('dica').hidden = true; });
 
 // ---------- ajustes ----------
-let acoesEd = [];
+let acoesEd = [], logoAlvo = null;
 async function carregarAjustes() {
   try {
     const c = await api('/api/config');
@@ -407,11 +547,56 @@ async function carregarAjustes() {
   } catch (e) { $('ajUltimo').textContent = e.message; }
 }
 function desenharAcoes() {
-  $('ajAcoes').innerHTML = acoesEd.map((a, i) => '<div class="ac" data-i="' + i + '"><input type="color" data-k="cor" value="' + esc(a.cor) + '"><input type="text" data-k="nome" value="' + esc(a.nome) + '" placeholder="Nome"><input type="text" class="pal" data-k="palavras" value="' + esc(a.palavras) + '" placeholder="Palavras (ex.: goiano, goiânia)"><button type="button" class="ib" title="Apagar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>').join('');
+  $('ajAcoes').innerHTML = acoesEd.map((a, i) => '<div class="ac" data-i="' + i + '">' +
+    '<button type="button" class="ac-logo" title="Colocar logo">' + av(a, 52) + (a.logo ? '<span class="ac-tirar" title="Tirar logo">×</span>' : '') + '</button>' +
+    '<input type="color" data-k="cor" value="' + esc(a.cor) + '" title="Cor">' +
+    '<input type="text" data-k="nome" value="' + esc(a.nome) + '" placeholder="Nome">' +
+    '<input type="text" class="pal" data-k="palavras" value="' + esc(a.palavras) + '" placeholder="Palavras (ex.: goiano, goiânia)">' +
+    '<button type="button" class="ib" title="Apagar ação">' + ICO.lixo + '</button></div>').join('');
 }
-$('ajAcoes').addEventListener('input', (e) => { const r = e.target.closest('.ac'); if (r && e.target.dataset.k) acoesEd[Number(r.dataset.i)][e.target.dataset.k] = e.target.value; });
-$('ajAcoes').addEventListener('click', (e) => { const b = e.target.closest('.ib'); if (!b) return; acoesEd.splice(Number(b.closest('.ac').dataset.i), 1); desenharAcoes(); });
-$('ajNovaAcao').onclick = () => { acoesEd.push({ id: '', nome: '', palavras: '', cor: '#0ea5e9' }); desenharAcoes(); const ins = $('ajAcoes').querySelectorAll('input[data-k=nome]'); ins[ins.length - 1].focus(); };
+$('ajAcoes').addEventListener('input', (e) => {
+  const r = e.target.closest('.ac'); if (!r || !e.target.dataset.k) return;
+  const a = acoesEd[Number(r.dataset.i)]; a[e.target.dataset.k] = e.target.value;
+  if (e.target.dataset.k === 'cor' || e.target.dataset.k === 'nome') { const box = r.querySelector('.ac-logo .av'); box.style.setProperty('--cor', a.cor); if (!a.logo) box.textContent = (a.nome || '?').trim().charAt(0).toUpperCase(); }
+});
+$('ajAcoes').addEventListener('click', async (e) => {
+  const linha = e.target.closest('.ac'); if (!linha) return;
+  const a = acoesEd[Number(linha.dataset.i)];
+  if (e.target.closest('.ac-tirar')) {
+    e.stopPropagation();
+    try { await api('/api/logo/' + a.id, 'POST', { remover: true }); a.logo = 0; desenharAcoes(); } catch (err) { $('ajAcoesMsg').textContent = err.message; }
+    return;
+  }
+  if (e.target.closest('.ac-logo')) {
+    if (!a.id) { $('ajAcoesMsg').textContent = 'Salve as ações primeiro, depois coloque a logo.'; return; }
+    logoAlvo = a; $('arqLogo').value = ''; $('arqLogo').click(); return;
+  }
+  if (e.target.closest('.ib')) { if (!confirm('Apagar a ação "' + (a.nome || 'sem nome') + '"?')) return; acoesEd.splice(Number(linha.dataset.i), 1); desenharAcoes(); }
+});
+function reduzirImagem(arquivo) {
+  return new Promise((ok, erro) => {
+    const img = new Image();
+    img.onload = () => {
+      const t = 256, c = document.createElement('canvas'); c.width = t; c.height = t;
+      const s = Math.min(img.width, img.height), ctx = c.getContext('2d');
+      ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, t, t);
+      URL.revokeObjectURL(img.src); ok(c.toDataURL('image/png'));
+    };
+    img.onerror = () => erro(new Error('Não consegui abrir essa imagem.'));
+    img.src = URL.createObjectURL(arquivo);
+  });
+}
+$('arqLogo').onchange = async () => {
+  const f = $('arqLogo').files[0]; if (!f || !logoAlvo) return;
+  $('ajAcoesMsg').textContent = 'Enviando logo…';
+  try {
+    const data = await reduzirImagem(f);
+    const r = await api('/api/logo/' + logoAlvo.id, 'POST', { data });
+    logoAlvo.logo = r.logo; desenharAcoes();
+    $('ajAcoesMsg').innerHTML = '<span class="ok">Logo salva ✓</span>';
+  } catch (err) { $('ajAcoesMsg').textContent = err.message; }
+};
+$('ajNovaAcao').onclick = () => { acoesEd.push({ id: '', nome: '', palavras: '', cor: '#0ea5e9', logo: 0 }); desenharAcoes(); const ins = $('ajAcoes').querySelectorAll('input[data-k=nome]'); ins[ins.length - 1].focus(); };
 $('ajSalvarAcoes').onclick = async () => {
   $('ajAcoesMsg').textContent = '';
   try { await api('/api/config', 'PUT', { acoes: acoesEd }); $('ajAcoesMsg').innerHTML = '<span class="ok">Salvo ✓</span>'; carregarAjustes(); }
@@ -442,7 +627,7 @@ function iniciarApp() {
   try { const e = await api('/api/eu'); if (e.logado) iniciarApp(); else mostrarEntrada(e.precisaCriar); }
   catch { mostrarEntrada(false); }
 })();
-setInterval(() => { if (!$('telaApp').hidden && vista === 'painel') carregarPainel(); }, 60000);
+setInterval(() => { if (!$('telaApp').hidden && vista === 'painel' && !$('det').open) carregarPainel(); }, 60000);
 </script>
 </body>
 </html>
